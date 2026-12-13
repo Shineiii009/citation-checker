@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Citation Checker</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>Citation Checker</h1>
+    <p class="lede">Paste an essay, or upload a .docx or PDF. Each citation is checked against the real paper.</p>
+    <label for="essay">Essay</label>
+    <textarea id="essay" spellcheck="true"></textarea>
+    <div class="actions">
+      <button id="check" type="button">Check</button>
+      <label class="upload" for="file">Upload .docx or PDF</label>
+      <input id="file" type="file" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+    </div>
+    <p id="status" class="status" hidden></p>
+    <section id="report" hidden></section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

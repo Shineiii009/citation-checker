@@ -26,6 +26,7 @@ class LookupResult:
     year: int | None
     abstract: str | None
     source: str | None = None
+    retracted: bool = False
 
 
 def lookup_reference(doi: str | None = None, title: str | None = None) -> LookupResult:
@@ -47,7 +48,7 @@ def lookup_reference(doi: str | None = None, title: str | None = None) -> Lookup
     if doi:
         found = _openalex_doi(doi)
         if found is not None:
-            return found
+            return _with_crossref_retraction(found, doi)
     if title:
         found = _openalex_title(title)
         if found is not None:
@@ -69,7 +70,7 @@ def _crossref_title(title: str) -> LookupResult | None:
         {
             "query.title": title,
             "rows": 8,
-            "select": "DOI,title,author,issued,abstract",
+            "select": "DOI,title,author,issued,abstract,updated-by",
         },
     )
     items = ((data or {}).get("message") or {}).get("items") or []
@@ -111,7 +112,38 @@ def _from_crossref(message: dict) -> LookupResult:
         _crossref_year(message.get("issued") or {}),
         _plain_abstract(message.get("abstract")),
         "crossref",
+        _is_retracted(message),
     )
+
+
+def _with_crossref_retraction(result: LookupResult, doi: str) -> LookupResult:
+    """OpenAlex has no retraction record. Ask Crossref when the DOI is known."""
+    if result.retracted:
+        return result
+    data = _get_json(f"https://api.crossref.org/works/{quote(doi, safe='/')}")
+    message = (data or {}).get("message") if isinstance(data, dict) else None
+    if isinstance(message, dict) and _is_retracted(message):
+        return LookupResult(
+            result.status,
+            result.title,
+            result.authors,
+            result.year,
+            result.abstract,
+            result.source,
+            True,
+        )
+    return result
+
+
+def _is_retracted(message: dict) -> bool:
+    """A paper is retracted when Crossref lists a retraction in updated-by.
+
+    Corrections and expressions of concern are other update types and do not count.
+    """
+    for update in message.get("updated-by") or []:
+        if str(update.get("type") or "").casefold() == "retraction":
+            return True
+    return False
 
 
 def _from_openalex(work: dict) -> LookupResult:

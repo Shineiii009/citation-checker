@@ -41,6 +41,7 @@ class ClaimCheck:
     abstract: str | None
     verdict: str | None
     reason: str | None
+    retracted: bool = False
 
 
 def build_prompt(sentence: str, abstract: str) -> str:
@@ -92,7 +93,12 @@ def citing_sentence(text: str, citations: tuple[InTextCitation, ...]) -> str | N
     return f"{sentence} {following}"
 
 
-def check_claims(text: str, lookup=lookup_reference, complete=None) -> list[ClaimCheck]:
+def check_claims(
+    text: str,
+    lookup=lookup_reference,
+    complete=None,
+    raise_model_errors: bool = True,
+) -> list[ClaimCheck]:
     """Judge every found source that has an abstract. Skip the rest."""
     checks: list[ClaimCheck] = []
     for pair in pair_citations(text):
@@ -111,6 +117,7 @@ def check_claims(text: str, lookup=lookup_reference, complete=None) -> list[Clai
             record.abstract if record.status == FOUND else None,
             None,
             None,
+            record.retracted,
         )
         if record.status != FOUND:
             checks.append(base)
@@ -132,10 +139,30 @@ def check_claims(text: str, lookup=lookup_reference, complete=None) -> list[Clai
                     record.abstract,
                     None,
                     reason,
+                    base.retracted,
                 )
             )
             continue
-        judgment = judge_claim(sentence, record.abstract, complete=complete)
+        try:
+            judgment = judge_claim(sentence, record.abstract, complete=complete)
+        except (RuntimeError, requests.RequestException) as exc:
+            if raise_model_errors:
+                raise
+            checks.append(
+                ClaimCheck(
+                    base.authors,
+                    base.year,
+                    base.title,
+                    base.doi,
+                    base.sentence,
+                    True,
+                    record.abstract,
+                    None,
+                    str(exc),
+                    base.retracted,
+                )
+            )
+            continue
         checks.append(
             ClaimCheck(
                 base.authors,
@@ -147,13 +174,14 @@ def check_claims(text: str, lookup=lookup_reference, complete=None) -> list[Clai
                 record.abstract,
                 judgment.verdict,
                 judgment.reason,
+                base.retracted,
             )
         )
     return checks
 
 
 def llm_settings() -> dict[str, str]:
-    """Prefer Streamlit secrets, then environment variables, then local Ollama."""
+    """Use OPENAI_API_KEY from the environment, or local Ollama when it is absent."""
     api_key = _setting("OPENAI_API_KEY")
     if api_key:
         return {
@@ -187,37 +215,49 @@ def default_complete(prompt: str) -> str:
             url,
             headers=headers,
             json={**payload, "response_format": {"type": "json_object"}},
-            timeout=120,
+            timeout=90,
         )
     except requests.ConnectionError as exc:
         raise RuntimeError(
-            "No LLM is configured. Add OPENAI_API_KEY in the app's Secrets "
-            "(Advanced settings on Streamlit Community Cloud). "
-            "Optional keys: OPENAI_MODEL and OPENAI_BASE_URL."
+            "No LLM is reachable. On Vercel, set OPENAI_API_KEY in the project's "
+            "environment variables. Locally, run Ollama or set OPENAI_API_KEY. "
+            "Optional variables: OPENAI_MODEL and OPENAI_BASE_URL."
         ) from exc
     if response.status_code == 400:
-        response = requests.post(url, headers=headers, json=payload, timeout=120)
+        response = requests.post(url, headers=headers, json=payload, timeout=90)
+    if response.status_code == 401:
+        raise RuntimeError(
+            _provider_message(response)
+            or "OpenAI rejected OPENAI_API_KEY. Set that variable to the full key "
+            "from the OpenAI dashboard."
+        )
+    if response.status_code == 429:
+        raise RuntimeError(
+            _provider_message(response)
+            or "OpenAI is refusing requests for this key. Check billing and usage "
+            "limits on the OpenAI dashboard."
+        )
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
 
 
-def _setting(name: str, default: str | None = None) -> str | None:
-    secret = _streamlit_secret(name)
-    if secret:
-        return secret
-    return os.environ.get(name, default)
-
-
-def _streamlit_secret(name: str) -> str | None:
+def _provider_message(response: requests.Response) -> str | None:
     try:
-        import streamlit as st
-
-        if name not in st.secrets:
-            return None
-        value = str(st.secrets[name]).strip()
-    except Exception:
+        message = response.json()["error"]["message"]
+    except (ValueError, KeyError, TypeError):
         return None
-    return value or None
+    if not isinstance(message, str):
+        return None
+    message = " ".join(message.split())
+    return message or None
+
+
+def _setting(name: str, default: str | None = None) -> str | None:
+    value = os.environ.get(name)
+    if value is None:
+        return default
+    value = value.strip()
+    return value or default
 
 
 def _body(text: str) -> str:

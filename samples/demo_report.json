@@ -1,0 +1,145 @@
+{
+  "summary": {
+    "supports": 1,
+    "partial": 1,
+    "unsupported": 0,
+    "unchecked": 1,
+    "missing": 2
+  },
+  "citations": [
+    {
+      "authors": ["Walker", "Stickgold"],
+      "year": "2006",
+      "title": "Sleep, memory, and plasticity",
+      "doi": "10.1146/annurev.psych.56.091103.070307",
+      "sentence": "Walker and Stickgold (2006) described that process as a form of plasticity: synapses that were active during the day are selectively strengthened or weakened during sleep.",
+      "found": true,
+      "verdict": "partial",
+      "tone": "partial",
+      "label": "Partial",
+      "reason": "The abstract mentions brain plasticity, but does not specifically state that synapses that were active during the day are selectively strengthened or weakened during sleep, which is the claim made in the citing sentence.",
+      "url": "https://doi.org/10.1146/annurev.psych.56.091103.070307",
+      "needs_replacement": true,
+      "suggestions": [
+        {
+          "title": "Remembering and forgetting in sleep: selective synaptic plasticity during sleep driven by scaling factors homer1a and arc",
+          "year": 2022,
+          "apa": "Diering, G. H. (2022). Remembering and forgetting in sleep: selective synaptic plasticity during sleep driven by scaling factors homer1a and arc. Neurobiology of Stress, 22, 100512. https://doi.org/10.1016/j.ynstr.2022.100512",
+          "doi": "10.1016/j.ynstr.2022.100512",
+          "reason": "The abstract mentions the strengthening or weakening of synapses during sleep, which is directly related to the citing sentence's claim about selectively strengthening or weakening synapses that were active during the day."
+        },
+        {
+          "title": "Linking network activity to synaptic plasticity during sleep: hypotheses and recent data",
+          "year": 2017,
+          "apa": "Puentes-Mestril, C., & Aton, S. J. (2017). Linking network activity to synaptic plasticity during sleep: hypotheses and recent data. Frontiers in Neural Circuits, 11, 61. https://doi.org/10.3389/fncir.2017.00061",
+          "doi": "10.3389/fncir.2017.00061",
+          "reason": "The abstract explicitly states that sleep states are linked to synaptic plasticity, which is the same claim made in the citing sentence about synapses being selectively strengthened or weakened during sleep."
+        },
+        {
+          "title": "Targeted memory reactivation during sleep adaptively promotes the strengthening or weakening of overlapping memories",
+          "year": 2017,
+          "apa": "Oyarzún, J. P., Morís, J., Luque, D., de Diego-Balaguer, R., & Fuentemilla, L. (2017). Targeted memory reactivation during sleep adaptively promotes the strengthening or weakening of overlapping memories. Journal of Neuroscience, 37(32), 7748–7758. https://doi.org/10.1523/jneurosci.3537-16.2017",
+          "doi": "10.1523/jneurosci.3537-16.2017",
+          "reason": "The abstract explicitly states that selective memory reactivation during sleep strengthens or weakens synapses, which is consistent with the citing sentence's description of plasticity in strengthening or weakening active synapses during sleep."
+        }
+      ]
+    },
+    {
+      "authors": ["Diekelmann", "Born"],
+      "year": "2010",
+      "title": "The memory function of sleep",
+      "doi": "10.1038/nrn2762",
+      "sentence": "Diekelmann and Born (2010) argued that the memory function of sleep is a dialogue between the hippocampus and the neocortex.",
+      "found": true,
+      "verdict": null,
+      "tone": "unchecked",
+      "label": "Unchecked",
+      "reason": "No abstract is available to check this sentence.",
+      "url": "https://doi.org/10.1038/nrn2762",
+      "needs_replacement": true,
+      "suggestions": [
+        {
+          "title": "System consolidation of memory during sleep",
+          "year": 2011,
+          "apa": "Born, J., & Wilhelm, I. (2011). System consolidation of memory during sleep. Psychological Research, 76(2), 192–203. https://doi.org/10.1007/s00426-011-0335-6",
+          "doi": "10.1007/s00426-011-0335-6",
+          "reason": "The abstract explicitly states that sleep supports the formation of long-term memory, which is the same claim made in the citing sentence."
+        },
+        {
+          "title": "Hippocampus-cortex communication during sleep",
+          "year": 2020,
+          "apa": "Durán, E. (2020). Hippocampus-cortex communication during sleep. Universitätsbibliothek Tübingen. https://doi.org/10.15496/publikation-44623",
+          "doi": "10.15496/publikation-44623",
+          "reason": "The abstract explicitly states that sleep relies on a dialogue between hippocampus and neocortex, which is the same claim made in the citing sentence."
+        },
+        {
+          "title": "About sleep's role in memory",
+          "year": 2013,
+          "apa": "Rasch, B., & Born, J. (2013). About sleep's role in memory. Physiological Reviews, 93(2), 681–766. https://doi.org/10.1152/physrev.00032.2012",
+          "doi": "10.1152/physrev.00032.2012",
+          "reason": "The abstract states that sleep plays an active role in memory consolidation, which is consistent with the citing sentence's claim that the memory function of sleep is a dialogue between the hippocampus and the neocortex."
+        }
+      ]
+    },
+    {
+      "authors": ["Rasch", "Born"],
+      "year": "2013",
+      "title": "About sleep's role in memory",
+      "doi": "10.1152/physrev.00032.2012",
+      "sentence": "Rasch and Born (2013) set those findings in a broader physiological picture.",
+      "found": true,
+      "verdict": "supports",
+      "tone": "supports",
+      "label": "Supports",
+      "reason": "The abstract discusses the broader physiological picture of sleep and memory, including the role of sleep in memory consolidation, which aligns with the citing sentence's mention of setting findings in a broader physiological picture.",
+      "url": "https://doi.org/10.1152/physrev.00032.2012",
+      "needs_replacement": false,
+      "suggestions": []
+    },
+    {
+      "authors": ["Herrera", "Cho"],
+      "year": "2018",
+      "title": "Theta-nested spindle bursts during non-REM sleep predict overnight gains in paired-associate learning",
+      "doi": "10.48219/jcsr.2018.12.4.301",
+      "sentence": "Herrera and Cho (2018) reported that theta-nested spindle bursts during non-REM sleep predicted overnight gains on a paired-associate test in healthy adults.",
+      "found": false,
+      "verdict": null,
+      "tone": "missing",
+      "label": "Not found",
+      "reason": "No matching paper was found on Crossref or OpenAlex.",
+      "url": null,
+      "needs_replacement": true,
+      "suggestions": [
+        {
+          "title": "About sleep's role in memory",
+          "year": 2013,
+          "apa": "Rasch, B., & Born, J. (2013). About sleep's role in memory. Physiological Reviews, 93(2), 681–766. https://doi.org/10.1152/physrev.00032.2012",
+          "doi": "10.1152/physrev.00032.2012",
+          "reason": "The abstract discusses the role of sleep in memory consolidation, which is related to the idea that theta-nested spindle bursts during non-REM sleep predict overnight gains on a paired-associate test, supporting the claim that sleep benefits memory retention."
+        },
+        {
+          "title": "Age-related changes in sleep-dependent consolidation of visuo-spatial memory",
+          "year": 2014,
+          "apa": "Sonni, A. (2014). Age-related changes in sleep-dependent consolidation of visuo-spatial memory. Scholarworks (University of Massachusetts Amherst). https://doi.org/10.7275/5686176",
+          "doi": "10.7275/5686176",
+          "reason": "The abstract does not directly state the claim about theta-nested spindle bursts during non-REM sleep predicting overnight gains on a paired-associate test, but it does discuss the role of sleep in memory consolidation and stabilization, which is related to the citing sentence."
+        }
+      ]
+    },
+    {
+      "authors": ["Adeyemi", "Brooks"],
+      "year": "2020",
+      "title": "A 90-minute nap protocol restores episodic binding after sleep restriction in college students",
+      "doi": "10.5510/slq.2020.0702",
+      "sentence": "Adeyemi and Brooks (2020) went further. They claimed that one 90-minute afternoon nap restored face-name binding in college students after a night of restriction, and that the benefit was limited to items cued by a soft tone during the nap.",
+      "found": false,
+      "verdict": null,
+      "tone": "missing",
+      "label": "Not found",
+      "reason": "No matching paper was found on Crossref or OpenAlex.",
+      "url": null,
+      "needs_replacement": true,
+      "suggestions": []
+    }
+  ]
+}

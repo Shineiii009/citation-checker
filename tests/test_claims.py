@@ -17,9 +17,10 @@ HERRERA = "10.48219/jcsr.2018.12.4.301"
 ADEYEMI = "10.5510/slq.2020.0702"
 
 
-def test_llm_settings_prefer_streamlit_secrets(monkeypatch):
-    values = {"OPENAI_API_KEY": "sk-test", "OPENAI_MODEL": "gpt-4o-mini"}
-    monkeypatch.setattr("claims._streamlit_secret", lambda name: values.get(name))
+def test_llm_settings_read_the_environment(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    monkeypatch.setenv("OPENAI_MODEL", "gpt-4o-mini")
+    monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
     settings = llm_settings()
     assert settings["api_key"] == "sk-test"
     assert settings["model"] == "gpt-4o-mini"
@@ -27,7 +28,6 @@ def test_llm_settings_prefer_streamlit_secrets(monkeypatch):
 
 
 def test_llm_settings_use_local_ollama_without_a_key(monkeypatch):
-    monkeypatch.setattr("claims._streamlit_secret", lambda name: None)
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.delenv("OPENAI_BASE_URL", raising=False)
     monkeypatch.delenv("OPENAI_MODEL", raising=False)
