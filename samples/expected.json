@@ -1,0 +1,62 @@
+{
+  "essay": "samples/essay.md",
+  "topic": "sleep and memory",
+  "body_word_count": 400,
+  "citations": [
+    {
+      "id": "walker2006",
+      "in_text": "Walker and Stickgold (2006)",
+      "apa": "Walker, M. P., & Stickgold, R. (2006). Sleep, memory, and plasticity. Annual Review of Psychology, 57(1), 139–166. https://doi.org/10.1146/annurev.psych.56.091103.070307",
+      "doi": "10.1146/annurev.psych.56.091103.070307",
+      "year": 2006,
+      "title": "Sleep, memory, and plasticity",
+      "expected_result": "real",
+      "doi_resolves": true,
+      "reason": "Crossref record matches Walker and Stickgold, 2006, Annual Review of Psychology, 57(1), 139-166."
+    },
+    {
+      "id": "diekelmann2010",
+      "in_text": "Diekelmann and Born (2010)",
+      "apa": "Diekelmann, S., & Born, J. (2010). The memory function of sleep. Nature Reviews Neuroscience, 11(2), 114–126. https://doi.org/10.1038/nrn2762",
+      "doi": "10.1038/nrn2762",
+      "year": 2010,
+      "title": "The memory function of sleep",
+      "expected_result": "real",
+      "doi_resolves": true,
+      "reason": "Crossref record matches Diekelmann and Born, 2010, Nature Reviews Neuroscience, 11(2), 114-126."
+    },
+    {
+      "id": "rasch2013",
+      "in_text": "Rasch and Born (2013)",
+      "apa": "Rasch, B., & Born, J. (2013). About sleep's role in memory. Physiological Reviews, 93(2), 681–766. https://doi.org/10.1152/physrev.00032.2012",
+      "doi": "10.1152/physrev.00032.2012",
+      "year": 2013,
+      "title": "About sleep's role in memory",
+      "expected_result": "real",
+      "doi_resolves": true,
+      "reason": "Crossref record matches Rasch and Born, 2013, Physiological Reviews, 93(2), 681-766."
+    },
+    {
+      "id": "herrera2018",
+      "in_text": "Herrera and Cho (2018)",
+      "apa": "Herrera, L. M., & Cho, S. Y. (2018). Theta-nested spindle bursts during non-REM sleep predict overnight gains in paired-associate learning. Journal of Cognitive Sleep Research, 12(4), 301–319. https://doi.org/10.48219/jcsr.2018.12.4.301",
+      "doi": "10.48219/jcsr.2018.12.4.301",
+      "year": 2018,
+      "title": "Theta-nested spindle bursts during non-REM sleep predict overnight gains in paired-associate learning",
+      "expected_result": "fake",
+      "doi_resolves": false,
+      "reason": "Believable APA reference, but DOI 10.48219/jcsr.2018.12.4.301 is not in Crossref."
+    },
+    {
+      "id": "adeyemi2020",
+      "in_text": "Adeyemi and Brooks (2020)",
+      "apa": "Adeyemi, T. K., & Brooks, N. P. (2020). A 90-minute nap protocol restores episodic binding after sleep restriction in college students. Sleep and Learning Quarterly, 7(2), 88–107. https://doi.org/10.5510/slq.2020.0702",
+      "doi": "10.5510/slq.2020.0702",
+      "year": 2020,
+      "title": "A 90-minute nap protocol restores episodic binding after sleep restriction in college students",
+      "expected_result": "fake",
+      "doi_resolves": false,
+      "reason": "Believable APA reference, but DOI 10.5510/slq.2020.0702 is not in Crossref."
+    }
+  ]
+}

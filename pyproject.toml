@@ -1,0 +1,16 @@
+[project]
+name = "citation-checker"
+version = "0.1.0"
+description = "Paste an essay and verify every citation."
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32",
+    "streamlit>=1.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
